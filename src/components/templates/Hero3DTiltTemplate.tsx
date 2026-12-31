@@ -40,7 +40,7 @@ export const Hero3DTiltTemplate: React.FC<TemplateProps> = ({
             value={slide.copy.title}
             onSave={saveTitle}
             interactive={interactive}
-            className="font-extrabold tracking-tight leading-[1.08] whitespace-pre-line text-center"
+            className="font-extrabold tracking-tight leading-[1.08] whitespace-pre text-center"
             style={{
               color: tokens.primaryTextColor,
               fontSize: `${Math.round(88 * titleScale)}px`,
@@ -99,7 +99,7 @@ export const Hero3DTiltTemplate: React.FC<TemplateProps> = ({
             value={slide.copy.title}
             onSave={saveTitle}
             interactive={interactive}
-            className="font-extrabold tracking-tight leading-[1.1] whitespace-pre-line text-center"
+            className="font-extrabold tracking-tight leading-[1.1] whitespace-pre text-center"
             style={{
               color: tokens.primaryTextColor,
               fontSize: `${Math.round(52 * titleScale)}px`,
@@ -149,7 +149,7 @@ export const Hero3DTiltTemplate: React.FC<TemplateProps> = ({
           value={slide.copy.title}
           onSave={saveTitle}
           interactive={interactive}
-          className="font-extrabold tracking-tight leading-[1.08] whitespace-pre-line"
+          className="font-extrabold tracking-tight leading-[1.08] whitespace-pre"
           style={{
             color: tokens.primaryTextColor,
             fontSize: `${Math.round(72 * titleScale)}px`,

@@ -179,7 +179,7 @@ export const BrandBadge: React.FC<BrandBadgeProps> = ({
         <DefaultAppLogo size={44} />
       </div>
     )}
-    {(slide.copy.badge.trim() || interactive) && (
+    {slide.copy.badge.trim().length > 0 && (
       <EditableText
         as="span"
         value={slide.copy.badge}
@@ -188,7 +188,7 @@ export const BrandBadge: React.FC<BrandBadgeProps> = ({
         }
         interactive={interactive}
         placeholder="顶部角标"
-        className="inline-flex items-center px-4 py-1.5 rounded-full text-[18px] font-semibold tracking-wide"
+        className="inline-flex items-center px-4 py-1.5 rounded-full text-[18px] font-semibold tracking-wide whitespace-nowrap shrink-0"
         style={{
           backgroundColor: tokens.badgeBg,
           border: `1px solid ${tokens.badgeBorder}`,
@@ -242,7 +242,7 @@ export const TagList: React.FC<TagListProps> = ({
             onUpdateCopy ? (next) => handleSaveTag(idx, next) : undefined
           }
           interactive={interactive}
-          className="px-4 py-2 rounded-xl text-[17px] font-medium"
+          className="px-4 py-2 rounded-xl text-[17px] font-medium whitespace-nowrap"
           style={{
             backgroundColor: tokens.badgeBg,
             border: `1px solid ${tokens.badgeBorder}`,

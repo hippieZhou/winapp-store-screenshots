@@ -116,6 +116,13 @@ export async function exportAllSlidesZip(
   const folderName = `${sanitizeFilename(projectName)}_${preset.exportWidth}x${preset.exportHeight}`;
   const folder = zip.folder(folderName) ?? zip;
 
+  const captionLines: string[] = [
+    `# Microsoft Store 截图说明清单 (Partner Center Captions, ≤200 字符)`,
+    `# 项目：${projectName}`,
+    `# 规格：${preset.name} (${preset.exportWidth}×${preset.exportHeight})`,
+    ``,
+  ];
+
   for (let i = 0; i < slides.length; i++) {
     const slide = slides[i];
     onProgress?.(i + 1, slides.length);
@@ -128,7 +135,17 @@ export async function exportAllSlidesZip(
     const prefix = String(i + 1).padStart(2, "0");
     const filename = `${prefix}-${sanitizeFilename(slide.name)}_${preset.exportWidth}x${preset.exportHeight}.png`;
     folder.file(filename, blob);
+
+    const captionText = (slide.copy.caption ?? "").trim();
+    captionLines.push(
+      `[${prefix}] ${filename}`,
+      `页面名称：${slide.name}`,
+      `商店说明：${captionText || "（未填写）"}`,
+      ``
+    );
   }
+
+  folder.file("captions.txt", captionLines.join("\n"));
 
   const zipBlob = await zip.generateAsync({ type: "blob" });
   triggerBlobDownload(zipBlob, `${folderName}.zip`);

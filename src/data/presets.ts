@@ -116,6 +116,38 @@ export const LAYOUT_TEMPLATES: LayoutTemplateMeta[] = [
     description: "融合 Fluent Design 亚克力卡片，主窗口搭配悬浮核心指标与卖点卡片",
     recommendedRatio: "16:9 / 2:3",
   },
+  {
+    id: "diagonal-day-night",
+    name: "对角线日夜双色对比",
+    englishName: "Split-Diagonal Day/Night",
+    description:
+      "流光暗夜极光底色配居中锐利卡片，双层 DOM + clip-path 精准呈现暖纸日间与黑曜夜间对角穿插对比",
+    recommendedRatio: "16:9 / 2:3 / 1:1",
+  },
+  {
+    id: "floating-callout-showcase",
+    name: "悬浮卖点标注",
+    englishName: "Floating Callouts",
+    description:
+      "主窗口居中呈现，四周悬浮 3 枚毛玻璃特性标注胶囊与微光指示点，直击核心功能亮点",
+    recommendedRatio: "16:9 / 2:3 / 1:1",
+  },
+  {
+    id: "multi-window-cascade",
+    name: "双窗叠影景深",
+    englishName: "Layered Depth Cascade",
+    description:
+      "主副双窗口错落叠影呈现桌面级多任务层次感，文字零畸变且极具立体纵深",
+    recommendedRatio: "16:9 / 2:3",
+  },
+  {
+    id: "minimal-gallery-frame",
+    name: "美术馆画框留白",
+    englishName: "Gallery Museum Frame",
+    description:
+      "瑞士网格级极简细线画框与优雅留白，适合设计工具、写作与效率软件的高级感展示",
+    recommendedRatio: "16:9 / 2:3 / 1:1",
+  },
 ];
 
 export const BACKGROUND_PRESETS: Record<BackgroundPresetId, BackgroundPreset> = {
@@ -130,6 +162,19 @@ export const BACKGROUND_PRESETS: Record<BackgroundPresetId, BackgroundPreset> = 
       "radial-gradient(ellipse 68% 60% at 72% 48%, rgba(56, 189, 248, 0.42) 0%, rgba(59, 130, 246, 0.24) 38%, transparent 72%), radial-gradient(ellipse 52% 55% at 24% 82%, rgba(139, 92, 246, 0.34) 0%, transparent 68%), radial-gradient(ellipse 40% 38% at 80% 18%, rgba(96, 165, 250, 0.28) 0%, transparent 65%)",
     isDark: true,
     swatchCss: "linear-gradient(135deg, #0b1b4a 0%, #2563eb 55%, #7c3aed 100%)",
+  },
+  "aurora-obsidian": {
+    id: "aurora-obsidian",
+    name: "深邃极光流光",
+    englishName: "Obsidian Aurora Silk",
+    fallbackColor: "#04090e",
+    backgroundCss:
+      "linear-gradient(145deg, #04090e 0%, #061017 50%, #07131a 100%)",
+    glowCss:
+      "radial-gradient(ellipse 58% 54% at 16% 86%, rgba(13, 74, 88, 0.55) 0%, transparent 70%), radial-gradient(ellipse 50% 48% at 54% 92%, rgba(10, 54, 58, 0.48) 0%, transparent 70%), radial-gradient(ellipse 44% 42% at 84% 18%, rgba(89, 66, 30, 0.32) 0%, transparent 68%)",
+    isDark: true,
+    swatchCss:
+      "linear-gradient(135deg, #04090e 0%, #0d4a58 55%, #59421e 100%)",
   },
   "light-mica": {
     id: "light-mica",

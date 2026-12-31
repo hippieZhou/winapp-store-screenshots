@@ -73,7 +73,7 @@ export const BottomCaptionEditorialTemplate: React.FC<TemplateProps> = ({
             value={slide.copy.title}
             onSave={saveTitle}
             interactive={interactive}
-            className={`font-extrabold tracking-tight leading-[1.1] whitespace-pre-line ${
+            className={`font-extrabold tracking-tight leading-[1.1] whitespace-pre ${
               centered ? "text-center" : ""
             }`}
             style={{

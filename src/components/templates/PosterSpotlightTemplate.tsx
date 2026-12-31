@@ -48,7 +48,7 @@ export const PosterSpotlightTemplate: React.FC<TemplateProps> = ({
           value={slide.copy.title}
           onSave={saveTitle}
           interactive={interactive}
-          className="font-extrabold tracking-tight leading-[1.08] whitespace-pre-line text-center"
+          className="font-extrabold tracking-tight leading-[1.08] whitespace-pre text-center"
           style={{
             color: tokens.primaryTextColor,
             fontSize: `${Math.round(baseTitleSize * titleScale)}px`,

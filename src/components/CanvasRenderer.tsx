@@ -99,8 +99,9 @@ export const CanvasRenderer = forwardRef<HTMLDivElement, CanvasRendererProps>(
     const isPortrait = preset.height > preset.width;
     const isSquare = preset.width === preset.height;
 
-    const useLightText =
-      slide.copy.textColorMode === "light"
+    const useLightText = slide.copy.hideCopy
+      ? bg.isDark
+      : slide.copy.textColorMode === "light"
         ? true
         : slide.copy.textColorMode === "dark"
           ? false
@@ -137,13 +138,12 @@ export const CanvasRenderer = forwardRef<HTMLDivElement, CanvasRendererProps>(
         style={{
           width: `${preset.width}px`,
           height: `${preset.height}px`,
-          backgroundColor: bg.fallbackColor,
+          backgroundColor: bg.backgroundCss.startsWith("linear-gradient")
+            ? bg.fallbackColor
+            : bg.backgroundCss,
           backgroundImage: bg.backgroundCss.startsWith("linear-gradient")
             ? bg.backgroundCss
-            : undefined,
-          background: bg.backgroundCss.startsWith("linear-gradient")
-            ? bg.backgroundCss
-            : bg.backgroundCss,
+            : "none",
           fontFamily:
             '"Inter", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif',
         }}
@@ -178,7 +178,7 @@ export const CanvasRenderer = forwardRef<HTMLDivElement, CanvasRendererProps>(
           }}
         />
 
-        {slide.copy.hideCopy ? (
+        {slide.copy.hideCopy && slide.layout !== "diagonal-day-night" ? (
           <div className="relative z-10 w-full h-full flex items-center justify-center p-16">
             <InteractiveWindowSlot
               boxWidth={Math.round(preset.width * 0.86)}

@@ -50,7 +50,7 @@ export const SplitRightLeftTemplate: React.FC<TemplateProps> = ({
             value={slide.copy.title}
             onSave={saveTitle}
             interactive={interactive}
-            className="font-extrabold tracking-tight leading-[1.1] whitespace-pre-line"
+            className="font-extrabold tracking-tight leading-[1.1] whitespace-pre"
             style={{
               color: tokens.primaryTextColor,
               fontSize: `${Math.round(86 * titleScale)}px`,
@@ -106,7 +106,7 @@ export const SplitRightLeftTemplate: React.FC<TemplateProps> = ({
             value={slide.copy.title}
             onSave={saveTitle}
             interactive={interactive}
-            className="font-extrabold tracking-tight leading-[1.12] whitespace-pre-line"
+            className="font-extrabold tracking-tight leading-[1.12] whitespace-pre"
             style={{
               color: tokens.primaryTextColor,
               fontSize: `${Math.round(52 * titleScale)}px`,
@@ -156,7 +156,7 @@ export const SplitRightLeftTemplate: React.FC<TemplateProps> = ({
           value={slide.copy.title}
           onSave={saveTitle}
           interactive={interactive}
-          className="font-extrabold tracking-tight leading-[1.12] whitespace-pre-line"
+          className="font-extrabold tracking-tight leading-[1.12] whitespace-pre"
           style={{
             color: tokens.primaryTextColor,
             fontSize: `${Math.round(68 * titleScale)}px`,

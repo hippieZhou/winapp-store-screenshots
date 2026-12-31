@@ -166,253 +166,63 @@ export const DEFAULT_SLIDES: SlideConfig[] = [
       },
     ],
   },
-];
-
-export interface TemplatePack {
-  id: string;
-  name: string;
-  badge: string;
-  description: string;
-  slides: SlideConfig[];
-}
-
-export const OSG_WINDOWS_FLAGSHIP_SLIDES: SlideConfig[] = [
   {
-    id: "osg-slide-1",
-    name: "3D 主视觉 · 旗舰登场",
-    layout: "hero-3d-tilt",
+    id: "slide-4",
+    name: "日夜双色 · 对角对比",
+    layout: "diagonal-day-night",
     copy: {
-      badge: "Windows 11 旗舰级体验",
-      title: "重新构想你的\n桌面生产力中心",
+      badge: "日夜双色主题 · 阅读级排版",
+      title: "晨光暖纸与暗夜黑曜，一划切换",
       subtitle:
-        "参考现代商店高转化 3D 透视构图，第一眼呈现应用核心界面与专业级 Fluent 视觉质感。",
-      tags: ["3D 悬浮透视", "原生 WinUI 3", "高刷丝滑"],
+        "专为长时间沉浸阅读与桌面写作调校的双色光影系统，无论白昼或深夜皆清晰舒适。",
+      tags: ["暖纸护眼模式", "黑曜暗墨主题", "书籍级衬线排版"],
       titleScale: 1,
       textColorMode: "auto",
     },
     window: {
-      cornerStyle: "rounded",
+      cornerStyle: "sharp",
       shadowIntensity: "elevated",
       scale: 1,
       offsetX: 0,
       offsetY: 0,
+      diagonalSplit: 52,
+      diagonalSlant: 16,
     },
     background: {
       mode: "preset",
-      presetId: "win11-bloom",
+      presetId: "aurora-obsidian",
       imageId: "win11-anniversary-dark",
-      solidColor: "#0a1638",
-      gradientFrom: "#07122e",
-      gradientTo: "#1d3f8f",
-      gradientAngle: 135,
-    },
-    assets: {
-      screenshotUrl: null,
-      logoUrl: null,
-      mockupVariant: "workspace",
-    },
-    bentoCards: [
-      {
-        id: "b1",
-        label: "冷启动速度",
-        value: "0.18s",
-        description: "原生编译，即点即用",
-      },
-      {
-        id: "b2",
-        label: "离线可用",
-        value: "100%",
-        description: "本地加密，安全可控",
-      },
-      {
-        id: "b3",
-        label: "硬件加速",
-        value: "NPU + GPU",
-        description: "丝滑流畅低功耗",
-      },
-    ],
-  },
-  {
-    id: "osg-slide-2",
-    name: "镜像节奏 · 实时洞察",
-    layout: "split-right-left",
-    copy: {
-      badge: "全局数据与专注看板",
-      title: "关键进度与效能\n一眼清晰可见",
-      subtitle:
-        "左图右文镜像构图与首图形成交替节奏，让用户在翻阅商店画廊时保持视觉新鲜感。",
-      tags: ["实时遥测", "自定义视图", "一键导出"],
-      titleScale: 1,
-      textColorMode: "auto",
-    },
-    window: {
-      cornerStyle: "rounded",
-      shadowIntensity: "elevated",
-      scale: 1,
-      offsetX: 0,
-      offsetY: 0,
-    },
-    background: {
-      mode: "preset",
-      presetId: "aurora-teal",
-      imageId: "win11-dreamscape-productivity",
-      solidColor: "#06202b",
-      gradientFrom: "#041b24",
-      gradientTo: "#0f5257",
-      gradientAngle: 135,
-    },
-    assets: {
-      screenshotUrl: null,
-      logoUrl: null,
-      mockupVariant: "analytics",
-    },
-    bentoCards: [
-      {
-        id: "b1",
-        label: "专注提升",
-        value: "+42%",
-        description: "智能免打扰联动",
-      },
-      {
-        id: "b2",
-        label: "自动化规则",
-        value: "120+",
-        description: "跨工具无缝协作",
-      },
-      {
-        id: "b3",
-        label: "内存占用",
-        value: "< 85MB",
-        description: "轻盈常驻不卡顿",
-      },
-    ],
-  },
-  {
-    id: "osg-slide-3",
-    name: "极简画报 · 快捷指令",
-    layout: "bottom-caption-editorial",
-    copy: {
-      badge: "Editorial 杂志级留白",
-      title: "指尖轻敲，复杂操作一步直达",
-      subtitle:
-        "上方大画幅呈现清晰完整的桌面界面，底部高对比度排版聚焦核心卖点，适合深度功能展示。",
-      tags: ["Alt + Space 呼出", "12ms 本地检索", "丰富插件"],
-      titleScale: 1,
-      textColorMode: "auto",
-    },
-    window: {
-      cornerStyle: "rounded",
-      shadowIntensity: "soft",
-      scale: 1,
-      offsetX: 0,
-      offsetY: 0,
-    },
-    background: {
-      mode: "preset",
-      presetId: "light-mica",
-      imageId: "win11-dreamscape-core",
-      solidColor: "#eef2f7",
-      gradientFrom: "#f5f7fb",
-      gradientTo: "#dfe7f2",
+      solidColor: "#04090e",
+      gradientFrom: "#04090e",
+      gradientTo: "#0d4a58",
       gradientAngle: 145,
     },
     assets: {
       screenshotUrl: null,
-      logoUrl: null,
-      mockupVariant: "command",
-    },
-    bentoCards: [
-      {
-        id: "b1",
-        label: "检索延迟",
-        value: "12ms",
-        description: "百万文档瞬时命中",
-      },
-      {
-        id: "b2",
-        label: "插件扩展",
-        value: "80+",
-        description: "开放生态按需安装",
-      },
-      {
-        id: "b3",
-        label: "主题适配",
-        value: "深浅自动",
-        description: "跟随系统无缝切换",
-      },
-    ],
-  },
-  {
-    id: "osg-slide-4",
-    name: "Bento 指标 · 强力收口",
-    layout: "fluent-bento-grid",
-    copy: {
-      badge: "Microsoft Store 精选架构",
-      title: "为重度桌面创作者而生",
-      subtitle:
-        "用直观的量化数据卡片配合主界面完成最后一击，显著提升商店详情页下载转化率。",
-      tags: ["ARM64 原生", "企业级加密", "零广告打扰"],
-      titleScale: 1,
-      textColorMode: "auto",
-    },
-    window: {
-      cornerStyle: "rounded",
-      shadowIntensity: "elevated",
-      scale: 1,
-      offsetX: 0,
-      offsetY: 0,
-    },
-    background: {
-      mode: "preset",
-      presetId: "dark-acrylic",
-      imageId: "win11-dreamscape-premium",
-      solidColor: "#0c0f17",
-      gradientFrom: "#0a0d14",
-      gradientTo: "#0f172a",
-      gradientAngle: 140,
-    },
-    assets: {
-      screenshotUrl: null,
+      darkScreenshotUrl: null,
       logoUrl: null,
       mockupVariant: "workspace",
     },
     bentoCards: [
       {
         id: "b1",
-        label: "启动耗时",
-        value: "0.18s",
-        description: "原生 WinUI 3 极速渲染",
+        label: "对比度调校",
+        value: "AAA",
+        description: "暖纸与暗墨双色科学护眼",
       },
       {
         id: "b2",
-        label: "用户好评",
-        value: "4.9 ★",
-        description: "Microsoft Store 高分口碑",
+        label: "字体排版",
+        value: "Serif",
+        description: "出版级行距与字重层次",
       },
       {
         id: "b3",
-        label: "隐私保障",
-        value: "100% 本地",
-        description: "核心数据离线端到端加密",
+        label: "主题跟随",
+        value: "自动",
+        description: "随 Windows 11 日落自动切换",
       },
     ],
-  },
-];
-
-export const TEMPLATE_PACKS: TemplatePack[] = [
-  {
-    id: "fluent-classic",
-    name: "Fluent 经典套组",
-    badge: "3 页",
-    description: "左文右图 + 顶部全景 + Bento 网格，稳健百搭",
-    slides: DEFAULT_SLIDES,
-  },
-  {
-    id: "osg-windows-flagship",
-    name: "OSG 旗舰转化套组",
-    badge: "4 页 · 新",
-    description: "3D 透视 + 镜像左图右文 + 极简画报 + Bento 指标收口",
-    slides: OSG_WINDOWS_FLAGSHIP_SLIDES,
   },
 ];
 

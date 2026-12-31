@@ -29,7 +29,11 @@ export type LayoutTemplateId =
   | "poster-spotlight"
   | "fluent-bento-grid"
   | "hero-3d-tilt"
-  | "bottom-caption-editorial";
+  | "bottom-caption-editorial"
+  | "diagonal-day-night"
+  | "floating-callout-showcase"
+  | "multi-window-cascade"
+  | "minimal-gallery-frame";
 
 export interface LayoutTemplateMeta {
   id: LayoutTemplateId;
@@ -41,6 +45,7 @@ export interface LayoutTemplateMeta {
 
 export type BackgroundPresetId =
   | "win11-bloom"
+  | "aurora-obsidian"
   | "light-mica"
   | "dark-acrylic"
   | "aurora-teal"
@@ -110,6 +115,8 @@ export interface SlideCopyConfig {
   textColorMode: TextColorMode;
   /** When true, hides all text elements for text-free promotional art slots */
   hideCopy?: boolean;
+  /** Optional Partner Center screenshot caption (max 200 characters) */
+  caption?: string;
 }
 
 export interface SlideWindowConfig {
@@ -121,6 +128,10 @@ export interface SlideWindowConfig {
   offsetX: number;
   /** Vertical offset in logical canvas pixels */
   offsetY: number;
+  /** Diagonal day/night split center position in percent (15 to 85) */
+  diagonalSplit?: number;
+  /** Diagonal seam slant offset in percent (-30 to 30) */
+  diagonalSlant?: number;
 }
 
 export interface SlideBackgroundConfig {
@@ -136,6 +147,8 @@ export interface SlideBackgroundConfig {
 export interface SlideAssetsConfig {
   /** Data URL or object URL of uploaded app screenshot; null uses built-in mockup */
   screenshotUrl: string | null;
+  /** Optional dark-mode screenshot for diagonal day/night split comparison */
+  darkScreenshotUrl?: string | null;
   /** Natural width of uploaded screenshot (for auto-aspect window framing) */
   screenshotWidth?: number | null;
   /** Natural height of uploaded screenshot (for auto-aspect window framing) */

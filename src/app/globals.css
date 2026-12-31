@@ -4,9 +4,11 @@
 
 @layer base {
   :root {
-    --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI",
-      "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont,
-      sans-serif;
+    --font-sans: var(--font-inter), "Inter", "Segoe UI Variable", "Segoe UI",
+      "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", -apple-system,
+      BlinkMacSystemFont, sans-serif;
+    --font-serif: var(--font-lora), "Lora", "Georgia", "Noto Serif SC",
+      "Songti SC", "SimSun", serif;
   }
 
   * {

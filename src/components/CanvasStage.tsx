@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Maximize2, Minus, Plus, ScanLine, ShieldCheck } from "lucide-react";
+import {
+  AlertTriangle,
+  EyeOff,
+  Maximize2,
+  Minus,
+  Plus,
+  ScanLine,
+  ShieldCheck,
+} from "lucide-react";
 import { CANVAS_PRESETS } from "@/data/presets";
 import { useStudioStore } from "@/store/useStudioStore";
 import { CanvasRenderer } from "./CanvasRenderer";
@@ -25,6 +33,8 @@ export const CanvasStage: React.FC = () => {
 
   const hasBottomThirdOverlay =
     canvasPresetId === "poster-2x3" || canvasPresetId === "super-hero-4k";
+  const showSuperHeroTextWarning =
+    canvasPresetId === "super-hero-4k" && !activeSlide.copy.hideCopy;
 
   useEffect(() => {
     const el = containerRef.current;
@@ -67,6 +77,24 @@ export const CanvasStage: React.FC = () => {
       ref={containerRef}
       className="flex-1 h-full relative overflow-auto studio-stage-bg flex flex-col items-center justify-center p-8"
     >
+      {/* Preview-only Super Hero Art No-Text Compliance Reminder */}
+      {showSuperHeroTextWarning && (
+        <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-950/90 border border-amber-500/45 text-[11px] text-amber-100 shadow-xl backdrop-blur-md">
+          <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <span className="whitespace-nowrap">
+            Super Hero Art 官方建议不包含标题文字
+          </span>
+          <button
+            type="button"
+            onClick={() => updateActiveCopy({ hideCopy: true })}
+            className="px-2 py-0.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 text-amber-100 font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+          >
+            <EyeOff className="w-3 h-3" />
+            <span>一键开启纯视觉模式</span>
+          </button>
+        </div>
+      )}
+
       {/* Scaled WYSIWYG Canvas Frame */}
       <div
         className="relative shrink-0 rounded-lg overflow-hidden ring-1 ring-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.65)] transition-[width,height] duration-150"

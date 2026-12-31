@@ -1,8 +1,14 @@
 "use client";
 
 import React from "react";
-import { Copy, Layers, Plus, Sparkles, Trash2 } from "lucide-react";
-import { TEMPLATE_PACKS } from "@/data/defaults";
+import {
+  ArrowDown,
+  ArrowUp,
+  Copy,
+  Layers,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { CANVAS_PRESET_LIST, CANVAS_PRESETS } from "@/data/presets";
 import { useStudioStore } from "@/store/useStudioStore";
 import { CanvasRenderer } from "./CanvasRenderer";
@@ -16,8 +22,7 @@ export const SidebarLeft: React.FC = () => {
   const addSlide = useStudioStore((s) => s.addSlide);
   const duplicateSlide = useStudioStore((s) => s.duplicateSlide);
   const deleteSlide = useStudioStore((s) => s.deleteSlide);
-  const activePackId = useStudioStore((s) => s.activePackId);
-  const applyTemplatePack = useStudioStore((s) => s.applyTemplatePack);
+  const moveSlide = useStudioStore((s) => s.moveSlide);
 
   const activePreset = CANVAS_PRESETS[canvasPresetId];
   // Compute miniature thumbnail dimensions inside the 204px-wide preview slot
@@ -74,51 +79,6 @@ export const SidebarLeft: React.FC = () => {
                 <div className="text-[10px] font-mono text-slate-400 mt-0.5">
                   {preset.exportWidth} × {preset.exportHeight}
                   {preset.pixelRatio > 1 ? " (2x)" : ""}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Template Packs Quick Switcher */}
-      <div className="p-3.5 border-b border-slate-800/80 shrink-0">
-        <div className="flex items-center gap-1.5 mb-2">
-          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            宣传图模板组合
-          </span>
-        </div>
-        <div className="space-y-1.5">
-          {TEMPLATE_PACKS.map((pack) => {
-            const isSelected = activePackId === pack.id;
-            return (
-              <button
-                key={pack.id}
-                type="button"
-                onClick={() => applyTemplatePack(pack.id)}
-                className={`w-full text-left px-2.5 py-2 rounded-lg border transition-all cursor-pointer ${
-                  isSelected
-                    ? "bg-indigo-500/15 border-indigo-400/60 text-slate-100"
-                    : "bg-slate-900/50 border-slate-800/80 text-slate-300 hover:bg-slate-800/70 hover:border-slate-700"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-[12px] font-semibold truncate">
-                    {pack.name}
-                  </span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0 ${
-                      isSelected
-                        ? "bg-indigo-500/30 text-indigo-200"
-                        : "bg-slate-800 text-slate-400"
-                    }`}
-                  >
-                    {pack.badge}
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-400 mt-0.5 line-clamp-2 leading-snug">
-                  {pack.description}
                 </div>
               </button>
             );
@@ -204,6 +164,30 @@ export const SidebarLeft: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-0.5 shrink-0 opacity-75 group-hover:opacity-100">
+                  <button
+                    type="button"
+                    disabled={index === 0}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      moveSlide(slide.id, "up");
+                    }}
+                    className="p-1 rounded hover:bg-slate-700 text-slate-400 hover:text-slate-100 disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+                    title="上移一页"
+                  >
+                    <ArrowUp className="w-3 h-3" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={index === slides.length - 1}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      moveSlide(slide.id, "down");
+                    }}
+                    className="p-1 rounded hover:bg-slate-700 text-slate-400 hover:text-slate-100 disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+                    title="下移一页"
+                  >
+                    <ArrowDown className="w-3 h-3" />
+                  </button>
                   <button
                     type="button"
                     onClick={(e) => {

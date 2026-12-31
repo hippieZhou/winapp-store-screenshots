@@ -41,7 +41,7 @@ export const FluentBentoGridTemplate: React.FC<TemplateProps> = ({
             value={slide.copy.title}
             onSave={saveTitle}
             interactive={interactive}
-            className="font-extrabold tracking-tight leading-[1.1] whitespace-pre-line"
+            className="font-extrabold tracking-tight leading-[1.1] whitespace-pre"
             style={{
               color: tokens.primaryTextColor,
               fontSize: `${Math.round(80 * titleScale)}px`,
@@ -144,7 +144,7 @@ export const FluentBentoGridTemplate: React.FC<TemplateProps> = ({
             value={slide.copy.title}
             onSave={saveTitle}
             interactive={interactive}
-            className="font-extrabold tracking-tight leading-[1.12] whitespace-pre-line"
+            className="font-extrabold tracking-tight leading-[1.12] whitespace-pre"
             style={{
               color: tokens.primaryTextColor,
               fontSize: `${Math.round(48 * titleScale)}px`,
@@ -234,7 +234,7 @@ export const FluentBentoGridTemplate: React.FC<TemplateProps> = ({
             value={slide.copy.title}
             onSave={saveTitle}
             interactive={interactive}
-            className="font-extrabold tracking-tight leading-[1.1] whitespace-pre-line"
+            className="font-extrabold tracking-tight leading-[1.1] whitespace-pre"
             style={{
               color: tokens.primaryTextColor,
               fontSize: `${Math.round(58 * titleScale)}px`,

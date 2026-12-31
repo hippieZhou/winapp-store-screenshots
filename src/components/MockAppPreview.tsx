@@ -1,50 +1,53 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import { MockupVariant } from "@/types/schema";
 
 interface MockAppPreviewProps {
   variant: MockupVariant;
 }
 
-export const DefaultAppLogo: React.FC<{ size?: number }> = ({ size = 20 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 32 32"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <linearGradient id="fd-logo-bg" x1="0" y1="0" x2="32" y2="32">
-        <stop offset="0%" stopColor="#38BDF8" />
-        <stop offset="50%" stopColor="#3B82F6" />
-        <stop offset="100%" stopColor="#6366F1" />
-      </linearGradient>
-    </defs>
-    <rect width="32" height="32" rx="8" fill="url(#fd-logo-bg)" />
-    <rect x="7" y="8" width="11" height="5" rx="2.5" fill="white" />
-    <rect
-      x="7"
-      y="15.5"
-      width="18"
-      height="4.5"
-      rx="2.25"
-      fill="white"
-      fillOpacity="0.88"
-    />
-    <rect
-      x="7"
-      y="22.5"
-      width="13"
-      height="3.5"
-      rx="1.75"
-      fill="white"
-      fillOpacity="0.65"
-    />
-    <circle cx="22.5" cy="10.5" r="2.75" fill="#BAE6FD" />
-  </svg>
-);
+export const DefaultAppLogo: React.FC<{ size?: number }> = ({ size = 20 }) => {
+  const gradId = useId();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="32" y2="32">
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="50%" stopColor="#3B82F6" />
+          <stop offset="100%" stopColor="#6366F1" />
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="8" fill={`url(#${gradId})`} />
+      <rect x="7" y="8" width="11" height="5" rx="2.5" fill="white" />
+      <rect
+        x="7"
+        y="15.5"
+        width="18"
+        height="4.5"
+        rx="2.25"
+        fill="white"
+        fillOpacity="0.88"
+      />
+      <rect
+        x="7"
+        y="22.5"
+        width="13"
+        height="3.5"
+        rx="1.75"
+        fill="white"
+        fillOpacity="0.65"
+      />
+      <circle cx="22.5" cy="10.5" r="2.75" fill="#BAE6FD" />
+    </svg>
+  );
+};
 
 export const MockAppPreview: React.FC<MockAppPreviewProps> = ({ variant }) => {
   const isDark = variant !== "command";
