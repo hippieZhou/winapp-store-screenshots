@@ -1,0 +1,142 @@
+name: Release & Deploy GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: "是否标记为预发布 (Pre-release)"
+        required: false
+        default: false
+        type: boolean
+      deploy_pages:
+        description: "是否同步部署到 GitHub Pages"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "release-and-pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Typecheck & Static Build
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.gen-version.outputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate timestamp version tag
+        id: gen-version
+        shell: bash
+        run: |
+          TAG="v$(TZ='Asia/Shanghai' date +'%Y.%m.%d-%H%M')"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            TAG="v$(TZ='Asia/Shanghai' date +'%Y.%m.%d-%H%M%S')"
+          fi
+          echo "Generated release tag: $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Setup GitHub Pages
+        if: ${{ inputs.deploy_pages }}
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static Next.js bundle
+        env:
+          BASE_PATH: ${{ inputs.deploy_pages && steps.pages.outputs.base_path || '' }}
+        run: npm run build
+
+      - name: Add .nojekyll for GitHub Pages
+        if: ${{ inputs.deploy_pages }}
+        run: touch out/.nojekyll
+
+      - name: Upload GitHub Pages artifact
+        if: ${{ inputs.deploy_pages }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: ${{ inputs.deploy_pages }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  create-release:
+    name: Create GitHub Release
+    needs: [build, deploy-pages]
+    if: ${{ always() && needs.build.result == 'success' && (needs.deploy-pages.result == 'success' || needs.deploy-pages.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create Tag & Release with Generated Notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          IS_PRERELEASE: ${{ inputs.prerelease }}
+          PAGE_URL: ${{ needs.deploy-pages.outputs.page_url }}
+        run: |
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "::error::标签 $TAG 已存在。"
+            exit 1
+          fi
+
+          NOTES_HEADER=""
+          if [[ -n "$PAGE_URL" ]]; then
+            NOTES_HEADER="### 在线体验\n\n- **宣传图工作台**: ${PAGE_URL}\n- **PNG 转 ICO 工具**: ${PAGE_URL}ico-converter/\n\n---\n"
+          fi
+
+          EXTRA_FLAGS=()
+          if [[ "$IS_PRERELEASE" == "true" ]]; then
+            EXTRA_FLAGS+=("--prerelease")
+          fi
+
+          if [[ -n "$NOTES_HEADER" ]]; then
+            gh release create "$TAG" \
+              --target "$GITHUB_SHA" \
+              --title "WinApp Store Screenshots $TAG" \
+              --generate-notes \
+              --notes "$(printf '%b' "$NOTES_HEADER")" \
+              "${EXTRA_FLAGS[@]}"
+          else
+            gh release create "$TAG" \
+              --target "$GITHUB_SHA" \
+              --title "WinApp Store Screenshots $TAG" \
+              --generate-notes \
+              "${EXTRA_FLAGS[@]}"
+          fi

@@ -13,6 +13,7 @@ import {
   Undo2,
   Upload,
 } from "lucide-react";
+import appIcon from "@/app/icon.png";
 import { CANVAS_PRESETS } from "@/data/presets";
 import { useStudioStore } from "@/store/useStudioStore";
 
@@ -64,7 +65,7 @@ export const HeaderToolbar: React.FC<HeaderToolbarProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/app-icon.png"
+            src={appIcon.src}
             alt="WinApp Store Screenshots"
             className="w-8 h-8 rounded-lg object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(56,189,248,0.28)]"
           />
